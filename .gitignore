@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Large artifacts
+*.pt
+*.ckpt
+tokenized_cache/
+wandb/
+data/
+*.parquet
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+
+# scratch
+terminal_output*.txt
+*.log

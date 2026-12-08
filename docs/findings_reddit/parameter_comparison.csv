@@ -1,0 +1,45 @@
+category,parameter,full_53Dims_run,ablation_run,status,evidence
+Data,dataset,lanretto/reddit-political-discourse-quality,lanretto/reddit-political-discourse-quality,SAME,both load_dataset
+Data,input_template,"[TITLE] {t} [PARENT] {p} [COMMENT] {c}","[TITLE] {t} [PARENT] {p} [COMMENT] {c}",SAME,both preprocess_function
+Data,backbone,microsoft/deberta-v3-large,microsoft/deberta-v3-large,SAME,both AutoModel
+Data,max_length,512,512,SAME,both tokenizer calls
+Data,split_procedure,"0.1 then 0.1111, seed 42","0.1 then 0.1111, seed 42",SAME,identical train_test_split calls
+Data,r2_reference,train label mean,train label mean,SAME,train_label_means
+Data,stds_usage,used by weighted loss,present but unused,DIFF-by-design,ple_loss vs plain_mse_loss
+Targets,number_of_dimensions,53,2/4/8/16/32,DIFF-by-design,configure_dimensions
+Targets,category_balance,30 H + 23 D,50/50 each subset,DIFF-by-design,manifest
+Targets,loss_functions,weighted MSE and unweighted MSE,unweighted MSE only,DIFF-by-design,ple_loss exists but not called by ablation
+Architecture,plain_head,1024->512->256->D->Sigmoid,1024->512->256->D->Sigmoid,SAME,PlainDeBERTaModel both
+Architecture,plain_pooling,CLS,CLS,SAME,last_hidden_state[:,0]
+Architecture,ple_pooling,masked mean,masked mean,SAME,_mean_pool and manual mean
+Architecture,ple_layer1,4H+4D+4S experts + 3 gates,4H+4D+4S experts + 3 gates,SAME,code identical structure
+Architecture,ple_layer2,4H+4D+4S experts + 3 gates,per-target task expert + 2 projections + 3-way gate,DIFF-CONFOUND,different implementations
+Architecture,ple_head_params_analytic,"~4.85M (53 out)","3.61M@2D .. 10.05M@32D",DIFF-CONFOUND,analytic count from code
+Optimisation,optimizer,AdamW,AdamW,SAME,both
+Optimisation,learning_rate,2e-5,2e-5,SAME,both
+Optimisation,weight_decay,0.01,0.01,SAME,both
+Optimisation,scheduler,CosineAnnealingLR,CosineAnnealingLR,SAME,both
+Optimisation,epochs,4,4,SAME,both
+Optimisation,per_device_batch_size,8,8,SAME,both
+Optimisation,gradient_accumulation,2,1,DIFF-CONFOUND,main.py --grad_accum vs hardcoded
+Optimisation,effective_batch_size,16,8,DIFF-CONFOUND,derived
+Optimisation,optimizer_steps,~14524,29048,DIFF-CONFOUND,last logged step in caches
+Optimisation,scheduler_tmax,~14524,29048,DIFF-CONFOUND,derived
+Optimisation,gradient_clipping,1.0,1.0,SAME,both
+Optimisation,mixed_precision,AMP fp16 + GradScaler,none (fp32),DIFF-CONFOUND,autocast vs no autocast
+Optimisation,padding,dynamic (per batch),fixed max_length 512,DIFF-CONFOUND,README speed claim + step times; ablation hardcoded
+Evaluation,log_interval,10 optimizer steps,10 steps,SAME-unit,both
+Evaluation,validation_interval,100 optimizer steps,100 steps,SAME-unit,both
+Evaluation,checkpoint_interval,200 optimizer steps,200 steps,SAME-unit,both
+Evaluation,best_checkpoint_criterion,lowest eval/loss,lowest eval/loss,SAME,both
+Evaluation,held_out_test_evaluation,absent from main.py,present (loads best_model.pt),DIFF-CONFOUND,test_loader unused vs used
+Evaluation,reported_metric,best validation,final-checkpoint test,DIFF-CONFOUND,summary_table vs master_summary
+Evaluation,wandb_logged_epochs,real (4),logged as 1,DIFF-metadata,wandb config dict
+Evaluation,wandb_logged_smoke_test,n/a,logged as True,DIFF-metadata,wandb config dict
+Reproducibility,seed,42,42,SAME,both
+Reproducibility,cudnn_deterministic,True,True,SAME,both
+Reproducibility,pythonhashseed,not set,set,DIFF-minor,seed_everything
+Reproducibility,cuda_seeding,manual_seed_all,manual_seed,DIFF-minor,seed_everything
+Artifact,cache_has_avg_step_sec,yes,no,EVIDENCE,column only in main.py
+Artifact,cache_has_test_columns,no,yes,EVIDENCE,column only in ablation scripts
+Artifact,last_logged_step,14520,29048,EVIDENCE,grad_accum proof
