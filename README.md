@@ -12,7 +12,8 @@ University of Graz). It contains the code, analysis, and results for two experim
 | **C — Consensus** | Can one classifier predict the aggregated discourse quality (one score per variable) while preserving rater disagreement? | [`code/regime_c/`](code/regime_c) |
 | **MoE — Mixture-of-Experts** | Do MMoE / CGC / PLE heads beat a flat head on the same target? | [`code/regime_moe/`](code/regime_moe) |
 
-Design rationale and discussion documents are under [`docs/`](docs).
+Design rationale and discussion documents are under [`docs/`](docs); the thesis research
+questions are listed in [`docs/research_questions.md`](docs/research_questions.md).
 
 ---
 
