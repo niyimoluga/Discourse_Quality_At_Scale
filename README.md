@@ -63,7 +63,7 @@ Consensus-regime test R² (mean over 56 variables; convergence = final R² > 0.5
 | Reddit | CGC (1-layer) | 3 | 0.5055 ± 0.1894 | 0.6383 |
 | Reddit | PLE (2-layer) | 1 | 0.6053 | 0.6053 |
 | Bluesky | Flat Soft | 3 | 0.6605 ± 0.0010 | 0.6612 |
-| Bluesky | Two-Part | 1 | 0.6356 | 0.6356 |
+| Bluesky | Two-Part | 3 | 0.6357 ± 0.0001 | 0.6356 |
 | Bluesky | MMoE (1-layer) | 3 | 0.6692 ± 0.0041 | 0.6716 |
 | Bluesky | CGC (1-layer) | 3 | 0.6715 ± 0.0059 | 0.6752 |
 | Bluesky | PLE (2-layer) | 1 | 0.6593 | 0.6593 |
