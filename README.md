@@ -57,29 +57,33 @@ Consensus-regime test R² (mean over 56 variables; convergence = final R² > 0.5
 
 | Corpus | Architecture | seeds | all-seed R² (mean ± sd) | median |
 |---|---|---:|---|---:|
-| Reddit | Flat Soft | 2 | 0.6179 ± 0.0029 | 0.6179 |
-| Reddit | Two-Part | 2 | 0.2558 ± 0.3175 | 0.2558 |
+| Reddit | Flat Soft | 3 | 0.6185 ± 0.0025 | 0.6196 |
+| Reddit | Two-Part | 3 | 0.3604 ± 0.2985 | 0.5695 |
 | Reddit | MMoE (1-layer) | 3 | 0.4218 ± 0.3007 | 0.6343 |
 | Reddit | CGC (1-layer) | 3 | 0.5055 ± 0.1894 | 0.6383 |
-| Reddit | PLE (2-layer) | 1 | 0.6053 | 0.6053 |
+| Reddit | PLE (2-layer) | 3 | 0.3923 ± 0.2817 | 0.5773 |
 | Bluesky | Flat Soft | 3 | 0.6605 ± 0.0010 | 0.6612 |
 | Bluesky | Two-Part | 3 | 0.6357 ± 0.0001 | 0.6356 |
 | Bluesky | MMoE (1-layer) | 3 | 0.6692 ± 0.0041 | 0.6716 |
 | Bluesky | CGC (1-layer) | 3 | 0.6715 ± 0.0059 | 0.6752 |
-| Bluesky | PLE (2-layer) | 1 | 0.6593 | 0.6593 |
+| Bluesky | PLE (2-layer) | 3 | 0.6594 ± 0.0007 | 0.6593 |
+
+Fully symmetric **5 architectures × 3 seeds × 2 platforms = 30 runs**.
 
 **Findings.**
-1. Single-layer gated MoE beats the flat head on both platforms (Bluesky CGC **+0.011**, MMoE
-   **+0.009**; Reddit converged CGC/MMoE **+0.016 to +0.021**), while 2-layer PLE adds no gain.
-2. On the **large corpus (Bluesky)** MoE is **stable** (3/3 seeds, ±0.004–0.006) and the flat head
-   is likewise stable (±0.0010).
-3. On the **small corpus (Reddit)** MoE raises the median but **1/3 seeds collapses**, whereas the
-   flat head is seed-invariant (±0.003).
+1. Single-layer gated MoE beats the flat head on the **large corpus** (Bluesky CGC **+0.011**,
+   MMoE **+0.009** over 0.6605) and has a higher median on the small one; 2-layer PLE adds no gain.
+2. **Large corpus (Bluesky): 15/15 runs converged** — every architecture is stable across seeds
+   (sd 0.0001–0.006).
+3. **Small corpus (Reddit): only the flat head is 3/3 stable** (±0.0025); every complex head
+   (Two-Part, MMoE, CGC, PLE) collapses on 1 of 3 seeds, so the all-seed mean is dominated by the
+   collapse while the median stays high.
 4. Two failure modes: **shared-expert abandonment** (CGC) and **backbone collapse to the mean
-   predictor** (MMoE), the latter sharing the signature of the Regime C two-part collapse.
+   predictor** (MMoE / PLE / Two-Part).
 
-> **Caveat.** PLE is single-seed on both platforms (flat and MoE heads are 3-seed or better).
-> Report median and all-seed sd, not the converged subset alone.
+> **Reporting.** Lead with the **median** and the **all-seed sd**; the converged-subset row is
+> supporting detail. Bluesky MoE gains (+0.009 to +0.011) are clean; Reddit is a peak-vs-robustness
+> trade-off.
 
 Full tables, per-seed numbers, failure-mode analysis, and speaker notes:
 [`code/regime_moe/RESULTS_LOG.md`](code/regime_moe/RESULTS_LOG.md),

@@ -54,9 +54,9 @@ advantage reliable on smaller data?**
   **higher median but 1/3 seeds collapses**, whereas the flat head is **seed-invariant (±0.003)**.
   Two failure modes: shared-expert abandonment (CGC) and backbone collapse to the mean predictor
   (MMoE), the latter matching the Regime C two-part collapse.
-- **Gap.** Bluesky flat-soft and PLE baselines are single-seed (provisional); a frozen-backbone
-  warmup and a representation-collapse diagnostic would turn the mechanism from hypothesis to
-  evidence.
+- **Gap.** Baselines are now 3-seed on both platforms (symmetric 5×3×2 matrix); a
+  frozen-backbone warmup and a representation-collapse diagnostic would turn the mechanism from
+  hypothesis to evidence.
 
 ## RQ4 — Learnability structure
 

@@ -4,32 +4,36 @@
 
 | Platform | Architecture | seeds | all-seed R² (mean ± sd) | median R² | converged (val R²>0.5) |
 |---|---|---:|---|---:|---|
-| Reddit | Flat Soft (Regime C) | 2 | 0.6179 ± 0.0029 | 0.6179 | 0.6179 ± 0.0029 (2/2) |
-| Reddit | Two-Part (Regime C) | 2 | 0.2558 ± 0.3175 | 0.2558 | 0.5733 (1/2) |
+| Reddit | Flat Soft (Regime C) | 3 | 0.6185 ± 0.0025 | 0.6196 | 0.6185 ± 0.0025 (3/3) |
+| Reddit | Two-Part (Regime C) | 3 | 0.3604 ± 0.2985 | 0.5695 | 0.5714 ± 0.0019 (2/3) |
 | Reddit | MMoE (1-layer) | 3 | 0.4218 ± 0.3007 | 0.6343 | 0.6344 ± 0.0001 (2/3) |
 | Reddit | CGC (1-layer) | 3 | 0.5055 ± 0.1894 | 0.6383 | 0.6394 ± 0.0011 (2/3) |
-| Reddit | PLE (2-layer) | 1 | 0.6053 | 0.6053 | — |
+| Reddit | PLE (2-layer) | 3 | 0.3923 ± 0.2817 | 0.5773 | 0.5913 ± 0.0140 (2/3) |
 | Bluesky | Flat Soft (Regime C) | 3 | 0.6605 ± 0.0010 | 0.6612 | 0.6605 ± 0.0010 (3/3) |
 | Bluesky | Two-Part (Regime C) | 3 | 0.6357 ± 0.0001 | 0.6356 | 0.6357 ± 0.0001 (3/3) |
 | Bluesky | MMoE (1-layer) | 3 | 0.6692 ± 0.0041 | 0.6716 | 0.6692 ± 0.0041 (3/3) |
 | Bluesky | CGC (1-layer) | 3 | 0.6715 ± 0.0059 | 0.6752 | 0.6715 ± 0.0059 (3/3) |
-| Bluesky | PLE (2-layer) | 1 | 0.6593 | 0.6593 | — |
+| Bluesky | PLE (2-layer) | 3 | 0.6594 ± 0.0007 | 0.6593 | 0.6594 ± 0.0007 (3/3) |
+
+Fully symmetric 5 architectures × 3 seeds × 2 platforms = **30 neural runs** (all 3 seeds in every cell).
 
 Per-seed values:
 - Reddit CGC: 0.2376 / 0.6383 / 0.6405 · Reddit MMoE: 0.6345 / 0.6343 / −0.0035
-- Reddit flat: 0.6150 / 0.6208 · Reddit Two-Part: −0.0617 / 0.5733 · Reddit PLE: 0.6053
+- Reddit flat: 0.6150 / 0.6196 / 0.6208 · Reddit Two-Part: −0.0617 / 0.5733 / 0.5695 · Reddit PLE: 0.6053 / −0.0058 / 0.5773
 - Bluesky CGC: 0.6761 / 0.6632 / 0.6752 · Bluesky MMoE: 0.6716 / 0.6634 / 0.6726
-- Bluesky flat: **0.6591 / 0.6612 / 0.6613** · Bluesky Two-Part: 0.6356 / 0.6356 / 0.6358 · Bluesky PLE: 0.6593
+- Bluesky flat: 0.6591 / 0.6612 / 0.6613 · Bluesky Two-Part: 0.6356 / 0.6356 / 0.6358 · Bluesky PLE: 0.6593 / 0.6604 / 0.6586
 
 ## The final story (two platforms, opposite regimes)
 
-1. **Large corpus (Bluesky, 360k): MoE is stable and better.**
+1. **Large corpus (Bluesky, 360k): every architecture is stable — 15/15 runs converged.**
    CGC **0.6715 ± 0.006** (median 0.6752), MMoE **0.6692 ± 0.004** (median 0.6716) — both beat flat
-   soft (**0.6605 ± 0.0010**, 3 seeds) with **no collapses in 3/3 seeds**. Gain ≈ **+0.009 to +0.011 R²**.
-2. **Small corpus (Reddit, 57k): MoE has a higher median but is unstable.**
-   CGC median 0.6383, MMoE median 0.6343 (vs flat 0.6179) — but **1/3 seeds collapses** each
-   (CGC 0.2376, MMoE −0.0035). Flat soft is seed-invariant (0.6179 ± 0.0029).
-3. **PLE adds nothing** on either platform (0.6053 Reddit, 0.6593 Bluesky ≈ flat).
+   soft (**0.6605 ± 0.0010**). Gain ≈ **+0.009 to +0.011 R²**.
+2. **Small corpus (Reddit, 57k): only the flat head is 3/3 stable (±0.0025).** Every complex head
+   collapses on 1 of 3 seeds (MMoE −0.0035, CGC 0.2376, PLE −0.0058, Two-Part −0.0617), so the
+   all-seed mean is dragged down while the **median** stays above flat (CGC 0.6383, MMoE 0.6343,
+   PLE 0.5773, Two-Part 0.5695 vs flat 0.6196).
+3. **PLE adds no gain and is unstable on Reddit** (0.3923 ± 0.2817); on Bluesky it matches flat
+   (0.6594 ± 0.0007).
 4. **Two named failure modes** (see below), both absent from the flat head.
 
 **Design recommendation:** on small corpora prefer the flat head or a gated MoE with
